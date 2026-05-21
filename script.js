@@ -81,8 +81,42 @@ const APPS_DATA = [
     { name: 'NordVPN Premium', desc: 'Koneksi VPN super cepat & enkripsi ganda untuk keamanan penjelajahan internet.', cat: 'productivity', icon: 'fas fa-shield-virus', col: 'text-blue', tier: 'Starter, Pro, & Ultimate', keys: 'nordvpn vpn proxy security anonymous ip' },
     { name: 'ExpressVPN Pro', desc: 'Layanan VPN premium dengan server di puluhan negara untuk buka blokir.', cat: 'productivity', icon: 'fas fa-globe', col: 'text-red', tier: 'Starter, Pro, & Ultimate', keys: 'expressvpn vpn proxy ip anonymous server' },
     { name: 'Surfshark VPN', desc: 'Buka blokir web & kuota VPN tanpa batas device untuk satu akun.', cat: 'productivity', icon: 'fas fa-fish', col: 'text-blue', tier: 'Starter, Pro, & Ultimate', keys: 'surfshark vpn proxy anonymous browser' },
-    { name: 'TunnelBear VPN', desc: 'Aplikasi VPN berdesain interaktif sederhana dengan keamanan enkripsi AES-256.', cat: 'productivity', icon: 'fas fa-lock', col: 'text-orange', tier: 'Starter, Pro, & Ultimate', keys: 'tunnelbear vpn proxy security lock' }
+    { name: 'TunnelBear VPN', desc: 'Aplikasi VPN berdesain interaktif sederhana dengan keamanan enkripsi AES-256.', cat: 'productivity', icon: 'fas fa-lock', col: 'text-orange', tier: 'Starter, Pro, & Ultimate', keys: 'tunnelbear vpn proxy security lock' },
+    
+    // Academic & AI Apps
+    { name: 'Turnitin Feedback Studio', desc: 'Deteksi plagiarisme dan orisinalitas tulisan ilmiah dengan database terlengkap.', cat: 'productivity', icon: 'fas fa-file-signature', col: 'text-red', tier: 'Pro & Ultimate', keys: 'turnitin plagiarism plagiat cek jurnal skripsi naskah', credentialEmail: 'turnitin-pro@prime.id', credentialPass: 'turnitinPass99!', profilePin: '' },
+    { name: 'Gemini Advanced', desc: 'Model AI terkuat Google dengan Ultra 1.5 untuk analisis data rumit & coding.', cat: 'productivity', icon: 'fas fa-gem', col: 'text-blue', tier: 'Ultimate Only', keys: 'gemini advanced google ai chat bard assistant', credentialEmail: 'gemini.advanced@prime.id', credentialPass: 'geminiAdv2026!', profilePin: '' },
+    { name: 'Jasper AI', desc: 'Asisten copywriter AI untuk membuat artikel, landing page, dan email marketing.', cat: 'productivity', icon: 'fas fa-feather-alt', col: 'text-purple', tier: 'Ultimate Only', keys: 'jasper writing copywriter content ai generator', credentialEmail: 'jasper.pro@prime.id', credentialPass: 'jasperPass88!', profilePin: '' },
+    { name: 'Undetectable AI', desc: 'Humanize tulisan AI Anda agar lolos dari berbagai detektor AI komersial.', cat: 'productivity', icon: 'fas fa-user-ninja', col: 'text-gray', tier: 'Pro & Ultimate', keys: 'undetectable humanize ai bypass detector anti', credentialEmail: 'undetectable.ai@prime.id', credentialPass: 'undetectPass!1', profilePin: '' },
+    { name: 'BypassGPT', desc: 'Alat rewrite teks AI untuk mengubah tulisan GPT menjadi bernuansa manusia.', cat: 'productivity', icon: 'fas fa-bolt', col: 'text-green', tier: 'Pro & Ultimate', keys: 'bypass gpt humanize ai write detector anti', credentialEmail: 'bypass.gpt@prime.id', credentialPass: 'bypassGpt77!', profilePin: '' },
+    { name: 'Scite.ai', desc: 'Platform evaluasi riset & kutipan sitasi artikel ilmiah menggunakan AI pintar.', cat: 'productivity', icon: 'fas fa-microscope', col: 'text-blue', tier: 'Pro & Ultimate', keys: 'scite scite.ai jurnal check akademik research sitasi', credentialEmail: 'scite.pro@prime.id', credentialPass: 'scitePass55!', profilePin: '' },
+    { name: 'Mendeley Premium', desc: 'Manajer referensi & sitasi naskah ilmiah dengan cloud storage 10GB.', cat: 'productivity', icon: 'fas fa-archive', col: 'text-red', tier: 'Starter, Pro, & Ultimate', keys: 'mendeley referensi sitasi pdf jurnal perpustakaan', credentialEmail: 'mendeley.premium@prime.id', credentialPass: 'mendeleyPass66!', profilePin: '' }
 ];
+
+// Auto-generate credentials for apps that don't have explicit ones
+APPS_DATA.forEach((app, idx) => {
+    if (!app.credentialEmail) {
+        const cleanName = app.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+        app.credentialEmail = `${cleanName}.prime@gmail.com`;
+    }
+    if (!app.credentialPass) {
+        app.credentialPass = `primePass${idx + 100}!`;
+    }
+    if (!app.profilePin) {
+        if (app.name.toLowerCase().includes('netflix')) {
+            app.profilePin = 'Profil: Profile 3 | PIN: 9812';
+        } else if (app.name.toLowerCase().includes('disney')) {
+            app.profilePin = 'Profil: Profile 2 | PIN: 5543';
+        } else if (app.name.toLowerCase().includes('hbo')) {
+            app.profilePin = 'Profil: Profile 1 | PIN: 1209';
+        } else if (app.name.toLowerCase().includes('prime video')) {
+            app.profilePin = 'Profil: Profile 4 | PIN: 8765';
+        } else {
+            app.profilePin = '';
+        }
+    }
+});
+
 
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
@@ -94,6 +128,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initCheckoutPage();
     initDashboardTabs();
     initFormValidations();
+    
+    // Dynamic Dashboard Initializer
+    if (document.getElementById('active-plan-card-container')) {
+        renderDashboard();
+    }
 });
 
 /* ==========================================================================
@@ -451,15 +490,71 @@ function initCheckoutPage() {
         checkoutForm.addEventListener('submit', (e) => {
             e.preventDefault();
             if (validateCheckoutForm(checkoutForm)) {
+                const userEmail = document.getElementById('checkout-email').value;
+                const userName = document.getElementById('checkout-name').value;
+                
                 // Prepare Modal Fields
                 document.getElementById('modal-app-name').textContent = selectedPlanName;
-                document.getElementById('modal-email').textContent = document.getElementById('checkout-email').value;
+                document.getElementById('modal-email').textContent = userEmail;
                 
+                // Get payment method name
+                let paymentMethod = 'QRIS';
+                const selectedMethod = document.querySelector('input[name="payment_method"]:checked');
+                if (selectedMethod) {
+                    const val = selectedMethod.value;
+                    if (val === 'bca') paymentMethod = 'BCA VA';
+                    else if (val === 'mandiri') paymentMethod = 'Mandiri VA';
+                    else if (val === 'qris') paymentMethod = 'QRIS';
+                    else if (val === 'retail') paymentMethod = 'Alfamart';
+                }
+
+                // Generate transaction detail
+                const txId = 'TX-' + Math.floor(1000000 + Math.random() * 9000000);
+                const orderDate = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+                // Calculate contract expiry
+                const expDate = new Date();
+                if (billing === 'yearly') {
+                    expDate.setFullYear(expDate.getFullYear() + 1);
+                } else {
+                    expDate.setMonth(expDate.getMonth() + 1);
+                }
+                const expiryStr = expDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+                // Store active plan
+                const activePlan = {
+                    planId: plan,
+                    name: selectedPlanName,
+                    billing: billing,
+                    price: `Rp ${finalTotal.toLocaleString('id-ID')}`,
+                    email: userEmail,
+                    userName: userName,
+                    date: orderDate,
+                    expiry: expiryStr
+                };
+                localStorage.setItem('activePlan', JSON.stringify(activePlan));
+
+                // Append transaction history
+                const transaction = {
+                    txId: txId,
+                    product: selectedPlanName === 'CentralPrime Bundle' ? 'Sharing Pro (Premium) - 50 Apps' : selectedPlanName,
+                    billing: billing === 'yearly' ? 'Tahunan' : 'Bulanan',
+                    amount: `Rp ${finalTotal.toLocaleString('id-ID')}`,
+                    method: paymentMethod,
+                    status: 'Success',
+                    date: orderDate
+                };
+                
+                let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+                transactions.unshift(transaction);
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+
                 // Show modal overlay popup
                 successModal.style.display = 'flex';
             }
         });
     }
+
 }
 
 function validateCheckoutForm(form) {
@@ -772,4 +867,455 @@ function initFormValidations() {
 function validateEmail(email) {
     const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return re.test(String(email).toLowerCase());
+}
+
+/* ==========================================================================
+   10. Dynamic Dashboard Management (renderDashboard)
+   ========================================================================== */
+function renderDashboard() {
+    let plan = null;
+    try {
+        plan = JSON.parse(localStorage.getItem('activePlan'));
+    } catch(e) {
+        console.error("Failed to parse activePlan from localStorage", e);
+    }
+    
+    // Set fallback default to Sharing Pro package
+    if (!plan) {
+        plan = {
+            planId: 'pro',
+            name: 'Sharing Pro (Premium) - 50 Apps',
+            billing: 'monthly',
+            price: 'Rp 55.127',
+            email: 'budi.santoso@gmail.com',
+            userName: 'Budi Santoso',
+            date: '21 Mei 2026',
+            expiry: '21 Juni 2026'
+        };
+        localStorage.setItem('activePlan', JSON.stringify(plan));
+    }
+    
+    // Update dashboard visual header & avatar user label
+    const userDetailsName = document.querySelector('.db-user-details h4');
+    const headerProfileName = document.querySelector('.db-profile-name');
+    if (userDetailsName && plan.userName) {
+        userDetailsName.textContent = plan.userName;
+    }
+    if (headerProfileName && plan.userName) {
+        headerProfileName.textContent = plan.userName;
+    }
+    
+    // Filter apps catalog by purchased plan tier
+    let currentPlanApps = [];
+    const planId = plan.planId ? plan.planId.toLowerCase() : 'pro';
+    
+    if (planId === 'sharing') {
+        // Sharing Lite: Starter Apps only (~30 apps)
+        currentPlanApps = APPS_DATA.filter(app => app.tier.toLowerCase().includes('starter'));
+    } else if (planId === 'pro') {
+        // Sharing Pro: Starter & Pro Apps (~50 apps)
+        currentPlanApps = APPS_DATA.filter(app => app.tier.toLowerCase().includes('starter') || app.tier.toLowerCase().includes('pro'));
+    } else {
+        // Private Account (Ultimate): Access all 75+ premium apps
+        currentPlanApps = APPS_DATA;
+    }
+    
+    // Render the Active Plan Card
+    const activePlanContainer = document.getElementById('active-plan-card-container');
+    if (activePlanContainer) {
+        const unlockedAppsCount = currentPlanApps.length;
+        const progressPercent = Math.min(100, Math.round((unlockedAppsCount / APPS_DATA.length) * 100));
+        
+        activePlanContainer.innerHTML = `
+            <div class="active-plan-detail-card">
+                <div class="plan-info-header">
+                    <div class="plan-badge-wrap">
+                        <span class="plan-glow-badge"><i class="fas fa-crown"></i> ${plan.name}</span>
+                        <span class="badge-status status-active"><i class="fas fa-circle-notch fa-spin"></i> Aktif</span>
+                    </div>
+                    <div class="plan-price-info">
+                        <span class="price-val">${plan.price}</span>
+                        <span class="price-cycle">/ ${plan.billing === 'yearly' ? 'Tahun' : 'Bulan'}</span>
+                    </div>
+                </div>
+                <div class="plan-info-grid">
+                    <div class="info-item">
+                        <span>Pemilik Paket</span>
+                        <strong>${plan.userName}</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Email Terdaftar</span>
+                        <strong>${plan.email}</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Tanggal Mulai</span>
+                        <strong>${plan.date}</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Berlaku Hingga</span>
+                        <strong>${plan.expiry}</strong>
+                    </div>
+                </div>
+                <div class="plan-apps-count-progress">
+                    <div class="progress-labels">
+                        <span>Aplikasi Terbuka: <strong>${unlockedAppsCount} Aplikasi</strong></span>
+                        <span>Status Layanan: <strong>Premium Portal Unlocked</strong></span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: ${progressPercent}%"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // Render function for the unlocked mini-app cards
+    const unlockedAppsGrid = document.getElementById('unlocked-apps-grid');
+    function renderUnlockedAppsList(appsList) {
+        if (!unlockedAppsGrid) return;
+        unlockedAppsGrid.innerHTML = '';
+        
+        if (appsList.length === 0) {
+            unlockedAppsGrid.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--text-muted);">
+                    <i class="fas fa-search" style="font-size: 32px; margin-bottom: 16px; display: block; opacity: 0.5;"></i>
+                    <p>Aplikasi yang Anda cari tidak ditemukan dalam paket aktif Anda.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        appsList.forEach(app => {
+            let catLabel = 'Streaming';
+            if (app.cat === 'productivity') catLabel = 'Productivity';
+            else if (app.cat === 'design') catLabel = 'Design';
+            else if (app.cat === 'gaming') catLabel = 'Gaming & Music';
+            
+            const card = document.createElement('div');
+            card.className = 'unlocked-app-card';
+            card.innerHTML = `
+                <div class="unlocked-app-header">
+                    <div class="unlocked-app-icon ${app.col}">
+                        <i class="${app.icon}"></i>
+                    </div>
+                    <span class="badge-status status-active" style="font-size: 9px; font-weight: 700;">${catLabel}</span>
+                </div>
+                <div class="unlocked-app-info">
+                    <h4>${app.name}</h4>
+                    <p>${app.desc}</p>
+                </div>
+                <div class="unlocked-app-footer">
+                    <span class="unlocked-app-action-btn">Salin Kredensial <i class="fas fa-arrow-right"></i></span>
+                </div>
+            `;
+            
+            // Event listener to open modal with app credentials
+            card.addEventListener('click', () => {
+                openCredentialModal(app);
+            });
+            
+            unlockedAppsGrid.appendChild(card);
+        });
+    }
+    
+    // Initial display of unlocked apps
+    renderUnlockedAppsList(currentPlanApps);
+    
+    // Search filter logic
+    const dbAppSearch = document.getElementById('db-app-search');
+    const dbClearSearch = document.getElementById('db-clear-search');
+    
+    if (dbAppSearch) {
+        dbAppSearch.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            if (dbClearSearch) {
+                dbClearSearch.style.display = query.length > 0 ? 'block' : 'none';
+            }
+            
+            const filtered = currentPlanApps.filter(app => 
+                app.name.toLowerCase().includes(query) || 
+                app.desc.toLowerCase().includes(query) ||
+                (app.keys && app.keys.toLowerCase().includes(query))
+            );
+            renderUnlockedAppsList(filtered);
+        });
+    }
+    
+    if (dbClearSearch && dbAppSearch) {
+        dbClearSearch.addEventListener('click', () => {
+            dbAppSearch.value = '';
+            dbClearSearch.style.display = 'none';
+            renderUnlockedAppsList(currentPlanApps);
+        });
+    }
+    
+    // Modal controls & mapping for copying account details
+    const credModal = document.getElementById('db-credential-modal');
+    const modalCloseBtn = document.getElementById('db-modal-close-btn');
+    
+    const appDomains = {
+        'netflix': 'https://www.netflix.com',
+        'spotify': 'https://www.spotify.com',
+        'canva': 'https://www.canva.com',
+        'youtube': 'https://www.youtube.com',
+        'disney': 'https://www.hotstar.com',
+        'prime video': 'https://www.primevideo.com',
+        'hbo': 'https://www.hbogoasia.id',
+        'picsart': 'https://picsart.com',
+        'capcut': 'https://www.capcut.com',
+        'grammarly': 'https://www.grammarly.com',
+        'midjourney': 'https://www.midjourney.com',
+        'chatgpt': 'https://chat.openai.com',
+        'steam': 'https://store.steampowered.com',
+        'adobe': 'https://www.adobe.com',
+        'apple': 'https://www.apple.com',
+        'crunchyroll': 'https://www.crunchyroll.com',
+        'paramount': 'https://www.paramountplus.com',
+        'deezer': 'https://www.deezer.com',
+        'tidal': 'https://tidal.com',
+        'claude': 'https://claude.ai',
+        'notion': 'https://www.notion.so',
+        'zoom': 'https://zoom.us',
+        'google': 'https://one.google.com',
+        'duolingo': 'https://www.duolingo.com',
+        'coursera': 'https://www.coursera.org',
+        'skillshare': 'https://www.skillshare.com',
+        'masterclass': 'https://www.masterclass.com',
+        'scribd': 'https://www.scribd.com',
+        'quillbot': 'https://quillbot.com',
+        'github': 'https://github.com',
+        'freepik': 'https://www.freepik.com',
+        'vecteezy': 'https://www.vecteezy.com',
+        'envato': 'https://elements.envato.com',
+        'figma': 'https://www.figma.com',
+        'sketchup': 'https://www.sketchup.com',
+        'autocad': 'https://www.autodesk.com',
+        'coreldraw': 'https://www.coreldraw.com',
+        'davinci': 'https://www.blackmagicdesign.com',
+        'filmora': 'https://filmora.wondershare.net',
+        'pdfelement': 'https://pdf.wondershare.net',
+        'lumion': 'https://lumion.com',
+        'v-ray': 'https://www.chaos.com',
+        'blender': 'https://cloud.blender.org',
+        'playstation': 'https://www.playstation.com',
+        'xbox': 'https://www.xbox.com',
+        'nintendo': 'https://www.nintendo.com',
+        'discord': 'https://discord.com',
+        'ea play': 'https://www.ea.com',
+        'ubisoft': 'https://www.ubisoft.com',
+        'minecraft': 'https://www.minecraft.net',
+        'roblox': 'https://www.roblox.com',
+        'soundcloud': 'https://soundcloud.com',
+        'shutterstock': 'https://www.shutterstock.com',
+        'elementor': 'https://elementor.com',
+        'divi': 'https://www.elegantthemes.com',
+        'webflow': 'https://webflow.com',
+        'shopify': 'https://www.shopify.com',
+        'slack': 'https://slack.com',
+        'trello': 'https://trello.com',
+        'asana': 'https://asana.com',
+        'monday': 'https://monday.com',
+        'clickup': 'https://clickup.com',
+        'evernote': 'https://evernote.com',
+        'todoist': 'https://todoist.com',
+        'lastpass': 'https://www.lastpass.com',
+        '1password': 'https://1password.com',
+        'nordvpn': 'https://nordvpn.com',
+        'expressvpn': 'https://www.expressvpn.com',
+        'surfshark': 'https://surfshark.com',
+        'tunnelbear': 'https://www.tunnelbear.com',
+        'turnitin': 'https://www.turnitin.com',
+        'gemini': 'https://gemini.google.com',
+        'jasper': 'https://www.jasper.ai',
+        'undetectable': 'https://undetectable.ai',
+        'bypassgpt': 'https://bypassgpt.com',
+        'scite': 'https://scite.ai',
+        'mendeley': 'https://www.mendeley.com'
+    };
+    
+    function openCredentialModal(app) {
+        if (!credModal) return;
+        
+        // Fill header tags
+        const modalIcon = document.getElementById('modal-app-icon');
+        const modalTitle = document.getElementById('modal-app-title-text');
+        const modalCategory = document.getElementById('modal-app-category-text');
+        const modalDesc = document.getElementById('modal-app-desc');
+        
+        if (modalIcon) modalIcon.innerHTML = `<i class="${app.icon}"></i>`;
+        if (modalIcon) modalIcon.className = `modal-app-icon ${app.col}`;
+        if (modalTitle) modalTitle.textContent = app.name;
+        
+        let catLabel = 'Streaming';
+        if (app.cat === 'productivity') catLabel = 'Productivity';
+        else if (app.cat === 'design') catLabel = 'Design';
+        else if (app.cat === 'gaming') catLabel = 'Gaming & Music';
+        if (modalCategory) modalCategory.textContent = catLabel;
+        if (modalDesc) modalDesc.textContent = app.desc;
+        
+        // Fetch field inputs
+        const emailInput = document.getElementById('modal-cred-email');
+        const passInput = document.getElementById('modal-cred-pass');
+        const pinInput = document.getElementById('modal-cred-pin');
+        const pinContainer = document.getElementById('modal-profile-pin-container');
+        
+        const btnCopyEmail = document.getElementById('btn-copy-email');
+        const btnCopyPass = document.getElementById('btn-copy-pass');
+        const btnCopyPin = document.getElementById('btn-copy-pin');
+        
+        if (planId === 'private') {
+            // Private Account uses user's own email + customer support activation
+            emailInput.value = plan.email || 'Email Akun Pribadi Anda';
+            passInput.value = 'Akan diaktivasi oleh CS';
+            
+            if (pinContainer) pinContainer.style.display = 'block';
+            pinInput.value = 'Silakan hubungi WhatsApp CS untuk aktivasi email Anda';
+            
+            if (btnCopyEmail) btnCopyEmail.setAttribute('data-copy', plan.email || '');
+            if (btnCopyPass) btnCopyPass.setAttribute('data-copy', 'Hubungi WhatsApp CS');
+            if (btnCopyPin) btnCopyPin.setAttribute('data-copy', 'Hubungi WhatsApp CS');
+        } else {
+            // Sharing / Pro Accounts use the catalog's dynamic login info
+            emailInput.value = app.credentialEmail;
+            passInput.value = app.credentialPass;
+            
+            if (app.profilePin) {
+                if (pinContainer) pinContainer.style.display = 'block';
+                pinInput.value = app.profilePin;
+                if (btnCopyPin) btnCopyPin.setAttribute('data-copy', app.profilePin);
+            } else {
+                if (pinContainer) pinContainer.style.display = 'none';
+                pinInput.value = '';
+                if (btnCopyPin) btnCopyPin.setAttribute('data-copy', '');
+            }
+            
+            if (btnCopyEmail) btnCopyEmail.setAttribute('data-copy', app.credentialEmail);
+            if (btnCopyPass) btnCopyPass.setAttribute('data-copy', app.credentialPass);
+        }
+        
+        // Reset password masked state
+        if (passInput) passInput.type = 'password';
+        const togglePassBtn = document.getElementById('btn-toggle-modal-pass');
+        if (togglePassBtn) {
+            const eyeIcon = togglePassBtn.querySelector('i');
+            if (eyeIcon) eyeIcon.className = 'fas fa-eye';
+        }
+        
+        // Setup direct open link
+        const openAppBtn = document.getElementById('modal-btn-open-app');
+        if (openAppBtn) {
+            let cleanName = app.name.toLowerCase();
+            let targetUrl = 'https://www.google.com';
+            for (const [key, domain] of Object.entries(appDomains)) {
+                if (cleanName.includes(key)) {
+                    targetUrl = domain;
+                    break;
+                }
+            }
+            openAppBtn.href = targetUrl;
+        }
+        
+        // Show modal overlays
+        credModal.classList.add('show');
+    }
+    
+    if (modalCloseBtn && credModal) {
+        modalCloseBtn.addEventListener('click', () => {
+            credModal.classList.remove('show');
+        });
+        
+        credModal.addEventListener('click', (e) => {
+            if (e.target === credModal) {
+                credModal.classList.remove('show');
+            }
+        });
+    }
+    
+    // Toggle password reveal inside credentials modal
+    const toggleModalPassBtn = document.getElementById('btn-toggle-modal-pass');
+    if (toggleModalPassBtn) {
+        // Remove existing listener if any by cloning (or just define once)
+        const newBtn = toggleModalPassBtn.cloneNode(true);
+        toggleModalPassBtn.parentNode.replaceChild(newBtn, toggleModalPassBtn);
+        newBtn.addEventListener('click', () => {
+            const passInput = document.getElementById('modal-cred-pass');
+            const eyeIcon = newBtn.querySelector('i');
+            if (passInput && eyeIcon) {
+                if (passInput.type === 'password') {
+                    passInput.type = 'text';
+                    eyeIcon.className = 'fas fa-eye-slash';
+                } else {
+                    passInput.type = 'password';
+                    eyeIcon.className = 'fas fa-eye';
+                }
+            }
+        });
+    }
+    
+    // Dynamic Transaction History Rendering
+    let transactions = [];
+    try {
+        transactions = JSON.parse(localStorage.getItem('transactions'));
+    } catch(e) {
+        console.error("Failed to parse transactions", e);
+    }
+    
+    if (!transactions || transactions.length === 0) {
+        transactions = [
+            {
+                txId: 'TX-9821739',
+                product: 'Sharing Pro (Premium) - 50 Apps',
+                billing: 'Bulanan',
+                amount: 'Rp 55.127',
+                method: 'QRIS',
+                status: 'Success',
+                date: plan.date || '21 Mei 2026'
+            },
+            {
+                txId: 'TX-9811234',
+                product: 'Sharing Lite (Starter) - 30 Apps',
+                billing: 'Bulanan',
+                amount: 'Rp 35.004',
+                method: 'BCA VA',
+                status: 'Success',
+                date: '21 April 2026'
+            },
+            {
+                txId: 'TX-9799812',
+                product: 'Sharing Lite (Starter) - 30 Apps',
+                billing: 'Bulanan',
+                amount: 'Rp 35.000',
+                method: 'Dana',
+                status: 'Success',
+                date: '15 Maret 2026'
+            }
+        ];
+        localStorage.setItem('transactions', JSON.stringify(transactions));
+    }
+    
+    const tableBody = document.querySelector('.db-table tbody');
+    if (tableBody) {
+        tableBody.innerHTML = '';
+        transactions.forEach(tx => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${tx.txId}</strong></td>
+                <td>CentralPrime Bundle</td>
+                <td>${tx.product}</td>
+                <td>${tx.amount}</td>
+                <td>${tx.method}</td>
+                <td><span class="badge-status status-success">${tx.status}</span></td>
+                <td>${tx.date}</td>
+            `;
+            tableBody.appendChild(tr);
+        });
+    }
+    
+    // Update Statistics Display dynamically
+    const statsValues = document.querySelectorAll('.db-stat-card h3');
+    if (statsValues.length >= 3) {
+        statsValues[0].textContent = '1'; // 1 bundle package active
+        statsValues[1].textContent = 'Rp 50.000'; // coins
+        statsValues[2].textContent = transactions.length.toString(); // total purchases
+    }
 }

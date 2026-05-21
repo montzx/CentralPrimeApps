@@ -111,81 +111,26 @@
                 </div>
 
                 <!-- Tab Content: Active Subscriptions -->
+                <!-- Tab Content: Active Subscriptions -->
                 <div class="db-tab-content active" id="tab-active-subs">
-                    <div class="active-subs-grid">
-                        <!-- Sub Card 1 -->
-                        <div class="glass-card sub-card">
-                            <div class="sub-card-header">
-                                <div class="sub-app-title">
-                                    <i class="fab fa-youtube text-red"></i>
-                                    <div>
-                                        <h4>YouTube Premium</h4>
-                                        <span>Paket Family Sharing</span>
-                                    </div>
-                                </div>
-                                <span class="badge-status status-active">Aktif</span>
-                            </div>
-                            <div class="sub-card-details">
-                                <div class="detail-field">
-                                    <span>Masa Aktif Hingga:</span>
-                                    <strong>21 Juni 2026</strong>
-                                </div>
-                                <div class="detail-field-cred">
-                                    <span>Kredensial Login:</span>
-                                    <div class="cred-value-box">
-                                        <input type="text" value="budi.ytpremium@gmail.com" readonly class="cred-input">
-                                        <button class="btn-copy-cred" data-copy="budi.ytpremium@gmail.com" title="Salin Email"><i class="fas fa-copy"></i></button>
-                                    </div>
-                                    <div class="cred-value-box mt-5">
-                                        <input type="password" value="ytpremium123" readonly class="cred-input">
-                                        <button class="btn-copy-cred" data-copy="ytpremium123" title="Salin Password"><i class="fas fa-copy"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="sub-card-actions">
-                                <a href="contact.html?subject=Kendala YouTube Premium" class="btn btn-secondary btn-sm btn-full"><i class="fas fa-headset"></i> Laporkan Kendala</a>
-                            </div>
-                        </div>
+                    <!-- Dynamic Active Plan Card -->
+                    <div id="active-plan-card-container">
+                        <!-- Populated by script.js -->
+                    </div>
 
-                        <!-- Sub Card 2 -->
-                        <div class="glass-card sub-card">
-                            <div class="sub-card-header">
-                                <div class="sub-app-title">
-                                    <i class="fas fa-play-circle text-gradient"></i>
-                                    <div>
-                                        <h4>Netflix UHD 4K</h4>
-                                        <span>Sharing Pro (Profile 3)</span>
-                                    </div>
-                                </div>
-                                <span class="badge-status status-active">Aktif</span>
-                            </div>
-                            <div class="sub-card-details">
-                                <div class="detail-field">
-                                    <span>Masa Aktif Hingga:</span>
-                                    <strong>21 Juni 2026</strong>
-                                </div>
-                                <div class="detail-field-cred">
-                                    <span>Kredensial Login:</span>
-                                    <div class="cred-value-box">
-                                        <input type="text" value="premium-nflx3@gmail.com" readonly class="cred-input">
-                                        <button class="btn-copy-cred" data-copy="premium-nflx3@gmail.com" title="Salin Email"><i class="fas fa-copy"></i></button>
-                                    </div>
-                                    <div class="cred-value-box mt-5">
-                                        <input type="password" value="netflix4fun" readonly class="cred-input">
-                                        <button class="btn-copy-cred" data-copy="netflix4fun" title="Salin Password"><i class="fas fa-copy"></i></button>
-                                    </div>
-                                    <div class="cred-value-box mt-5">
-                                        <input type="text" value="Profil: Profile 3 | PIN: 9812" readonly class="cred-input">
-                                        <button class="btn-copy-cred" data-copy="Profil: Profile 3 | PIN: 9812" title="Salin Keterangan Profile"><i class="fas fa-copy"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="sub-card-actions">
-                                <a href="contact.html?subject=Kendala Netflix" class="btn btn-secondary btn-sm btn-full"><i class="fas fa-headset"></i> Laporkan Kendala</a>
-                            </div>
-                        </div>
+                    <!-- Search through unlocked apps in the plan -->
+                    <div class="glass-card db-search-wrapper mt-24">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="db-app-search" placeholder="Cari kredensial aplikasi premium Anda... (e.g. Netflix, Turnitin, Canva)">
+                        <button id="db-clear-search" class="clear-search-btn" style="display: none;"><i class="fas fa-times"></i></button>
+                    </div>
+
+                    <!-- Unlocked Apps Grid -->
+                    <div class="unlocked-apps-grid" id="unlocked-apps-grid">
+                        <!-- Populated by script.js -->
                     </div>
                 </div>
+
 
                 <!-- Tab Content: Transaction History -->
                 <div class="db-tab-content" id="tab-trans-history">
@@ -245,6 +190,60 @@
                 </div>
             </div>
         </main>
+    </div>
+
+    <!-- Credential Access Modal -->
+    <div class="db-modal-overlay" id="db-credential-modal">
+        <div class="glass-card db-modal">
+            <button class="db-modal-close" id="db-modal-close-btn"><i class="fas fa-times"></i></button>
+            <div class="modal-header-app" style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                <div class="modal-app-icon" id="modal-app-icon" style="font-size: 32px;">
+                    <!-- Dynamically set -->
+                </div>
+                <div>
+                    <h3 id="modal-app-title-text" style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Netflix Premium</h3>
+                    <span id="modal-app-category-text" class="badge-status status-active" style="display: inline-block;">Streaming</span>
+                </div>
+            </div>
+            
+            <div class="modal-body-cred" style="display: flex; flex-direction: column; gap: 16px;">
+                <!-- Description -->
+                <p id="modal-app-desc" style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Nonton film, drama Korea, anime, dan serial TV.</p>
+                
+                <!-- Email -->
+                <div class="detail-field-cred">
+                    <span>Email / Username Login:</span>
+                    <div class="cred-value-box">
+                        <input type="text" id="modal-cred-email" value="" readonly class="cred-input">
+                        <button class="btn-copy-cred" id="btn-copy-email" data-copy="" title="Salin Email"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="detail-field-cred">
+                    <span>Password / Kata Sandi:</span>
+                    <div class="cred-value-box">
+                        <input type="password" id="modal-cred-pass" value="" readonly class="cred-input">
+                        <button class="btn-copy-cred" id="btn-copy-pass" data-copy="" title="Salin Password"><i class="fas fa-copy"></i></button>
+                        <button class="btn-copy-cred" id="btn-toggle-modal-pass" title="Tampilkan Password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <!-- Profile / PIN (Dynamically hidden if empty) -->
+                <div class="detail-field-cred" id="modal-profile-pin-container">
+                    <span>Informasi Profil & PIN:</span>
+                    <div class="cred-value-box">
+                        <input type="text" id="modal-cred-pin" value="" readonly class="cred-input">
+                        <button class="btn-copy-cred" id="btn-copy-pin" data-copy="" title="Salin PIN"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer-actions" style="margin-top: 32px; display: flex; gap: 12px;">
+                <a href="#" id="modal-btn-open-app" target="_blank" class="btn btn-primary btn-glow" style="flex: 1; font-size: 12px; padding: 10px 12px;"><i class="fas fa-external-link-alt"></i> Buka Layanan</a>
+                <a href="contact.html" id="modal-btn-report-issue" class="btn btn-secondary" style="flex: 1; font-size: 12px; padding: 10px 12px;"><i class="fas fa-headset"></i> Lapor Kendala</a>
+            </div>
+        </div>
     </div>
 
     <!-- Custom Global Script -->
