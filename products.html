@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paket Harga Premium - CentralPrimeApps</title>
+    <meta name="description" content="Pilih paket langganan premium All-in-One CentralPrimeApps yang sesuai dengan kebutuhan Anda. Akses banyak aplikasi sekaligus dalam satu harga.">
+    <!-- Google Fonts Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-accent">Central</span>PrimeApps
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="layanan.html" class="nav-link">Layanan</a>
+                <a href="products.html" class="nav-link active">Harga</a>
+                <a href="about.html" class="nav-link">Tentang Kami</a>
+                <a href="contact.html" class="nav-link">Hubungi Kami</a>
+                <div class="nav-auth-mobile">
+                    <a href="signin.html" class="btn-signin">Sign In</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="dark-mode-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="nav-auth-desktop">
+                    <a href="signin.html" class="btn-signin">Sign In</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="page-header">
+        <div class="page-header-glow"></div>
+        <div class="container">
+            <h1 class="page-title text-gradient">Paket All-in-One Premium</h1>
+            <p class="page-subtitle">Pilih satu paket langganan murah untuk mengakses kumpulan aplikasi premium sekaligus secara legal.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <!-- Toggle Billing Duration -->
+            <div class="billing-toggle-container">
+                <span class="billing-label active" id="billing-monthly">Bulanan</span>
+                <label class="switch">
+                    <input type="checkbox" id="billing-toggle">
+                    <span class="slider round"></span>
+                </label>
+                <span class="billing-label" id="billing-yearly">Tahunan <span class="badge-discount">Hemat 20%</span></span>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="pricing-grid">
+                <!-- Plan 1: Sharing (Lite) -->
+                <div class="glass-card pricing-card">
+                    <div class="pricing-header">
+                        <h3>Paket Sharing (Lite)</h3>
+                        <p>Kebutuhan dasar aplikasi esensial</p>
+                        <div class="price-box">
+                            <span class="currency">Rp</span>
+                            <span class="price-amount" id="price-sharing">35.000</span>
+                            <span class="duration" id="duration-sharing">/ Bln</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Akses 30 Apps (Spotify, Canva Pro, YT, Discord Nitro, dll.)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Akun Sistem Sharing Family Resmi</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Kualitas Streaming Full HD / 4K</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Login & Akses di 1 HP / Device Aktif</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Garansi Penuh Selama Masa Aktif</span>
+                        </li>
+                    </ul>
+                    <div class="pricing-footer">
+                        <a href="checkout.html?plan=sharing" class="btn btn-secondary btn-full check-btn" data-plan="sharing">Pilih Paket</a>
+                    </div>
+                </div>
+
+                <!-- Plan 2: Sharing Pro (Best Seller) -->
+                <div class="glass-card pricing-card featured">
+                    <div class="card-featured-badge">Terpopuler</div>
+                    <div class="pricing-header">
+                        <h3>Sharing Pro (Premium)</h3>
+                        <p>Kombinasi streaming & produktivitas lengkap</p>
+                        <div class="price-box">
+                            <span class="currency">Rp</span>
+                            <span class="price-amount" id="price-pro">55.000</span>
+                            <span class="duration" id="duration-pro">/ Bln</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <i class="fas fa-check-circle text-purple"></i> 
+                            <span>Akses 50 Apps (Termasuk Netflix, Disney+, Prime, HBO, Office, dll.)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-purple"></i> 
+                            <span>Profil Netflix & Disney Pribadi (Pakai PIN)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-purple"></i> 
+                            <span>Kualitas Streaming UHD 4K & HDR Terbaik</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-purple"></i> 
+                            <span>Login & Akses di 2 Device Secara Mandiri</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-purple"></i> 
+                            <span>OneDrive Cloud Storage 1TB & Office Suite</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-purple"></i> 
+                            <span>Garansi Penuh & Layanan Pelanggan Prioritas</span>
+                        </li>
+                    </ul>
+                    <div class="pricing-footer">
+                        <a href="checkout.html?plan=pro" class="btn btn-primary btn-glow btn-full check-btn" data-plan="pro">Beli Sekarang</a>
+                    </div>
+                </div>
+
+                <!-- Plan 3: Private Account -->
+                <div class="glass-card pricing-card">
+                    <div class="pricing-header">
+                        <h3>Private Account (Ultimate)</h3>
+                        <p>Akses tanpa batas seluruh katalog premium</p>
+                        <div class="price-box">
+                            <span class="currency">Rp</span>
+                            <span class="price-amount" id="price-private">110.000</span>
+                            <span class="duration" id="duration-private">/ Bln</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Buka 75+ Apps (Termasuk Adobe Full, ChatGPT Plus, Midjourney)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Akun Private Penuh Tanpa Sistem Sharing</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Gunakan Alamat Email Pribadi Anda Sendiri</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Streaming Hingga 4 Layar Secara Bersamaan</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Kontrol Akun Admin Penuh & Bebas Reset</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-pink"></i> 
+                            <span>Garansi VIP Prioritas Utama 24/7 Bantuan</span>
+                        </li>
+                    </ul>
+                    <div class="pricing-footer">
+                        <a href="checkout.html?plan=private" class="btn btn-secondary btn-full check-btn" data-plan="private">Pilih Paket</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <a href="index.html" class="footer-logo"><span class="logo-accent">Central</span>PrimeApps</a>
+                <p>Platform terpercaya penyedia layanan premium subscription apps legal nomor satu di Indonesia. Kami menyediakan solusi premium murah dan bergaransi.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-group">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="layanan.html">Katalog Layanan</a></li>
+                    <li><a href="products.html">Paket Harga</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h3>Bantuan</h3>
+                <ul>
+                    <li><a href="contact.html">Hubungi Kami</a></li>
+                    <li><a href="about.html#faq">FAQ & Tanya Jawab</a></li>
+                    <li><a href="#">Syarat & Ketentuan</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CentralPrimeApps. All rights reserved. Created with passion for premium apps enthusiast.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scroll-to-top" aria-label="Scroll to Top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Custom Global Script -->
+    <script src="script.js"></script>
+</body>
+</html>

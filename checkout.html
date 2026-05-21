@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Premium - CentralPrimeApps</title>
+    <meta name="description" content="Halaman pembayaran aman CentralPrimeApps. Pilih metode pembayaran Anda dan selesaikan transaksi untuk langsung mengaktifkan akun Anda.">
+    <!-- Google Fonts Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-accent">Central</span>PrimeApps
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="layanan.html" class="nav-link">Layanan</a>
+                <a href="products.html" class="nav-link">Harga</a>
+                <a href="about.html" class="nav-link">Tentang Kami</a>
+                <a href="contact.html" class="nav-link">Hubungi Kami</a>
+                <div class="nav-auth-mobile">
+                    <a href="signin.html" class="btn-signin">Sign In</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="dark-mode-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="nav-auth-desktop">
+                    <a href="signin.html" class="btn-signin">Sign In</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="page-header">
+        <div class="page-header-glow"></div>
+        <div class="container">
+            <h1 class="page-title text-gradient">Checkout Pembayaran</h1>
+            <p class="page-subtitle">Selesaikan pembayaran Anda menggunakan jalur aman dan otomatis.</p>
+        </div>
+    </section>
+
+    <!-- Checkout Main Section -->
+    <section class="checkout-section">
+        <div class="container checkout-container">
+            <!-- Left Side: Order Summary -->
+            <div class="checkout-summary-wrapper">
+                <div class="glass-card checkout-summary-card">
+                    <h3>Ringkasan Pesanan</h3>
+                    <div class="summary-divider"></div>
+                    
+                    <div class="summary-item">
+                        <span class="summary-label">Paket Langganan</span>
+                        <strong id="checkout-app-name">CentralPrime Bundle</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Pilihan Paket</span>
+                        <strong id="checkout-plan-name">Sharing Pro (Premium) - 6 Apps</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Durasi Berlangganan</span>
+                        <strong id="checkout-duration">1 Bulan (Bulanan)</strong>
+                    </div>
+                    
+                    <div class="summary-divider"></div>
+                    
+                    <!-- Promo Code Block -->
+                    <div class="promo-code-box">
+                        <input type="text" id="promo-input" placeholder="Kode Promo (e.g. PRIMESALE)">
+                        <button class="btn btn-secondary btn-sm" id="apply-promo-btn">Pakai</button>
+                    </div>
+                    <span class="promo-msg" id="promo-msg" style="display: none;">Kode promo berhasil dipasang! Diskon 10%</span>
+
+                    <div class="summary-divider"></div>
+
+                    <!-- Price Details -->
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">Rp 55.000</span>
+                    </div>
+                    <div class="summary-item" id="promo-discount-row" style="display: none;">
+                        <span>Diskon Promo</span>
+                        <span class="text-pink" id="checkout-discount">-Rp 5.500</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Kode Unik</span>
+                        <span id="checkout-unique-code">Rp 127</span>
+                    </div>
+                    
+                    <div class="summary-divider"></div>
+                    
+                    <div class="summary-item total-row">
+                        <span>Total Pembayaran</span>
+                        <span class="total-price text-gradient" id="checkout-total">Rp 55.127</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Payment Form -->
+            <div class="checkout-form-wrapper">
+                <div class="glass-card checkout-form-card">
+                    <h3>Detail Pembayaran</h3>
+                    <form id="checkout-form" class="auth-form" novalidate>
+                        <!-- Form Alert -->
+                        <div class="form-alert error-alert" id="checkout-error-alert" style="display: none;">
+                            <i class="fas fa-exclamation-circle"></i> <span>Harap pilih metode pembayaran dan lengkapi data diri.</span>
+                        </div>
+
+                        <!-- 1. Customer Information -->
+                        <div class="checkout-section-group">
+                            <h4><span class="step-num">1</span> Data Pelanggan</h4>
+                            <div class="form-group">
+                                <label for="checkout-name"><i class="fas fa-user"></i> Nama Lengkap</label>
+                                <input type="text" id="checkout-name" name="name" placeholder="Nama penerima akun" required>
+                                <span class="error-text">Nama tidak boleh kosong.</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkout-email"><i class="fas fa-envelope"></i> Alamat Email</label>
+                                    <input type="email" id="checkout-email" name="email" placeholder="email@anda.com" required>
+                                    <span class="error-text">Email tidak valid. Detail akun akan dikirim ke sini.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-whatsapp"><i class="fab fa-whatsapp"></i> No. WhatsApp (Aktif)</label>
+                                    <input type="tel" id="checkout-whatsapp" name="whatsapp" placeholder="0812XXXXXXXX" required>
+                                    <span class="error-text">Masukkan nomor WhatsApp aktif untuk notifikasi.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Payment Method -->
+                        <div class="checkout-section-group">
+                            <h4><span class="step-num">2</span> Metode Pembayaran</h4>
+                            <div class="payment-methods-grid">
+                                <!-- BCA -->
+                                <label class="payment-method-card">
+                                    <input type="radio" name="payment_method" value="bca" required>
+                                    <span class="payment-card-content">
+                                        <i class="fas fa-university payment-method-icon text-blue"></i>
+                                        <strong>BCA Virtual Account</strong>
+                                        <span>Konfirmasi Otomatis</span>
+                                    </span>
+                                </label>
+                                <!-- Mandiri -->
+                                <label class="payment-method-card">
+                                    <input type="radio" name="payment_method" value="mandiri">
+                                    <span class="payment-card-content">
+                                        <i class="fas fa-university payment-method-icon text-purple"></i>
+                                        <strong>Mandiri VA</strong>
+                                        <span>Konfirmasi Otomatis</span>
+                                    </span>
+                                </label>
+                                <!-- QRIS / E-Wallet -->
+                                <label class="payment-method-card">
+                                    <input type="radio" name="payment_method" value="qris">
+                                    <span class="payment-card-content">
+                                        <i class="fas fa-qrcode payment-method-icon text-pink"></i>
+                                        <strong>QRIS (Gopay/Dana/OVO)</strong>
+                                        <span>Scan QR Code Instan</span>
+                                    </span>
+                                </label>
+                                <!-- Retail -->
+                                <label class="payment-method-card">
+                                    <input type="radio" name="payment_method" value="retail">
+                                    <span class="payment-card-content">
+                                        <i class="fas fa-store payment-method-icon text-red"></i>
+                                        <strong>Alfamart / Indomaret</strong>
+                                        <span>Bayar di Kasir</span>
+                                    </span>
+                                </label>
+                            </div>
+                            <span class="error-text id-payment-error" style="display: none;">Harap pilih salah satu metode pembayaran.</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-glow btn-full">
+                            Selesaikan Transaksi <i class="fas fa-lock"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Success Modal -->
+    <div class="payment-modal-overlay" id="payment-success-modal" style="display: none;">
+        <div class="glass-card payment-modal">
+            <div class="modal-icon-success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Pembayaran Diterima!</h2>
+            <p>Terima kasih atas pembayaran Anda. Transaksi telah dikonfirmasi secara otomatis oleh sistem kami.</p>
+            <div class="payment-details-success">
+                <div class="detail-row">
+                    <span>No. Transaksi:</span>
+                    <strong>TX-9821739</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Paket:</span>
+                    <strong id="modal-app-name">Sharing Pro (Premium)</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Kirim ke Email:</span>
+                    <strong id="modal-email">user@email.com</strong>
+                </div>
+            </div>
+            <p class="modal-notice">Detail login / kredensial akun premium Anda telah dikirimkan ke email dan dapat dilihat langsung di Dashboard akun Anda.</p>
+            <a href="dashboard.html" class="btn btn-primary btn-glow btn-full">Masuk ke Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <a href="index.html" class="footer-logo"><span class="logo-accent">Central</span>PrimeApps</a>
+                <p>Platform terpercaya penyedia layanan premium subscription apps legal nomor satu di Indonesia. Kami menyediakan solusi premium murah dan bergaransi.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-group">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="layanan.html">Katalog Layanan</a></li>
+                    <li><a href="products.html">Paket Harga</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h3>Bantuan</h3>
+                <ul>
+                    <li><a href="contact.html">Hubungi Kami</a></li>
+                    <li><a href="about.html#faq">FAQ & Tanya Jawab</a></li>
+                    <li><a href="#">Syarat & Ketentuan</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CentralPrimeApps. All rights reserved. Created with passion for premium apps enthusiast.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scroll-to-top" aria-label="Scroll to Top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Custom Global Script -->
+    <script src="script.js"></script>
+</body>
+</html>

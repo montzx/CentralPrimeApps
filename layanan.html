@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Layanan Premium - CentralPrimeApps</title>
+    <meta name="description" content="Jelajahi berbagai pilihan aplikasi premium kami. Semua aplikasi diakses sekaligus melalui 3 pilihan paket All-in-One.">
+    <!-- Google Fonts Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-accent">Central</span>PrimeApps
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="layanan.html" class="nav-link active">Layanan</a>
+                <a href="products.html" class="nav-link">Harga</a>
+                <a href="about.html" class="nav-link">Tentang Kami</a>
+                <a href="contact.html" class="nav-link">Hubungi Kami</a>
+                <div class="nav-auth-mobile">
+                    <a href="signin.html" class="btn-signin">Sign In</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="dark-mode-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="nav-auth-desktop">
+                    <a href="signin.html" class="btn-signin">Sign In</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="page-header">
+        <div class="page-header-glow"></div>
+        <div class="container">
+            <h1 class="page-title text-gradient">Layanan All-in-One Premium</h1>
+            <p class="page-subtitle">Akses seluruh katalog aplikasi premium terbaik kami sekaligus dalam satu harga paket langganan terpadu.</p>
+        </div>
+    </section>
+
+    <!-- Info Banner Section -->
+    <section class="info-banner-section">
+        <div class="container">
+            <div class="glass-card info-banner-card">
+                <div class="info-banner-content">
+                    <div class="info-icon"><i class="fas fa-cubes text-gradient"></i></div>
+                    <div class="info-text">
+                        <h3>Satu Akun, Buka Akses Puluhan Aplikasi Premium!</h3>
+                        <p>Kami memiliki <strong>75 Aplikasi Premium</strong> di dalam katalog. Cukup pilih salah satu dari <strong>3 Paket Premium</strong> kami untuk membuka paket akses 30 aplikasi (Lite), 50 aplikasi (Pro), atau seluruh aplikasi (Ultimate).</p>
+                    </div>
+                </div>
+                <a href="products.html" class="btn btn-primary btn-glow">Pilih Paket Langganan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section with Search & Filter -->
+    <section class="catalog-section">
+        <div class="container">
+            <!-- Search & Filter Controls -->
+            <div class="catalog-controls">
+                <div class="glass-card search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="app-search" placeholder="Cari aplikasi premium favorit Anda... (e.g. Netflix, Spotify, Midjourney, Claude)">
+                    <button id="clear-search" class="clear-search-btn" style="display: none;"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="filter-tabs-wrapper">
+                    <div class="filter-tabs" id="filter-tabs">
+                        <button class="filter-tab active" data-category="all">Semua Aplikasi</button>
+                        <button class="filter-tab" data-category="streaming">Streaming</button>
+                        <button class="filter-tab" data-category="productivity">Productivity</button>
+                        <button class="filter-tab" data-category="design">Design & Creative</button>
+                        <button class="filter-tab" data-category="gaming">Gaming & Music</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <i class="fas fa-search-minus empty-icon"></i>
+                <h3>Aplikasi Tidak Ditemukan</h3>
+                <p>Maaf, kami tidak dapat menemukan aplikasi dengan kata kunci tersebut. Coba gunakan kata kunci lain.</p>
+            </div>
+
+            <!-- Catalog Apps Grid (Populated dynamically by script.js) -->
+            <div class="catalog-grid" id="catalog-grid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <a href="index.html" class="footer-logo"><span class="logo-accent">Central</span>PrimeApps</a>
+                <p>Platform terpercaya penyedia layanan premium subscription apps legal nomor satu di Indonesia. Kami menyediakan solusi premium murah dan bergaransi.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-group">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="layanan.html">Katalog Layanan</a></li>
+                    <li><a href="products.html">Paket Harga</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h3>Bantuan</h3>
+                <ul>
+                    <li><a href="contact.html">Hubungi Kami</a></li>
+                    <li><a href="about.html#faq">FAQ & Tanya Jawab</a></li>
+                    <li><a href="#">Syarat & Ketentuan</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CentralPrimeApps. All rights reserved. Created with passion for premium apps enthusiast.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scroll-to-top" aria-label="Scroll to Top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Custom Global Script -->
+    <script src="script.js"></script>
+</body>
+</html>

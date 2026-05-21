@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - CentralPrimeApps</title>
+    <meta name="description" content="Masuk ke dashboard CentralPrimeApps untuk mengakses detail akun premium Anda dan melakukan pemesanan baru.">
+    <!-- Google Fonts Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-bg-glow"></div>
+    
+    <!-- Floating Back to Home button -->
+    <a href="index.html" class="btn-back-home">
+        <i class="fas fa-arrow-left"></i> Kembali ke Home
+    </a>
+
+    <div class="auth-wrapper">
+        <div class="glass-card auth-card">
+            <div class="auth-header">
+                <a href="index.html" class="auth-logo"><span class="logo-accent">Central</span>PrimeApps</a>
+                <h2>Selamat Datang Kembali</h2>
+                <p>Silakan masuk untuk mengakses layanan premium Anda</p>
+            </div>
+            
+            <form id="signin-form" class="auth-form" novalidate>
+                <!-- Alert Message Container -->
+                <div class="form-alert error-alert" id="auth-error-alert" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i> <span id="error-message">Email atau password salah!</span>
+                </div>
+                <div class="form-alert success-alert" id="auth-success-alert" style="display: none;">
+                    <i class="fas fa-check-circle"></i> <span id="success-message">Login berhasil! Mengalihkan...</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Alamat Email</label>
+                    <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+                    <span class="error-text" id="email-error">Format email tidak valid.</span>
+                </div>
+                
+                <div class="form-group">
+                    <div class="label-wrapper">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <a href="#" class="forgot-link">Lupa Password?</a>
+                    </div>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" id="toggle-password-btn" aria-label="Show/Hide Password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-text" id="password-error">Password minimal harus terdiri dari 6 karakter.</span>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="remember-me" name="remember">
+                        <span class="checkmark"></span>
+                        Ingat Saya
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow btn-full">
+                    Masuk Sekarang <i class="fas fa-sign-in-alt"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Belum memiliki akun? <a href="signup.html">Daftar Sekarang</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Global Script -->
+    <script src="script.js"></script>
+</body>
+</html>
